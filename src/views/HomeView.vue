@@ -12,7 +12,8 @@ import TimerCicle from '@/components/TimerCicle.vue';
       "Amor, estou criando algo especial para nós! 💕 <br />
       Pensei nisso como uma forma diferente e especial para nos conectar ainda
       mais. A minha ideia é que seja algo que simbolize a nossa relação de um
-      jeito único, mesmo nos detalhes. Espero que você goste. <br />
+      jeito único. <br />
+      Espero que você goste. <br />
       Te amo! ❤️"
     </p>
   </main>
