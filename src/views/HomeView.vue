@@ -33,6 +33,6 @@ main {
   font-weight: 400;
   text-align: center;
   font-size: 14px;
-  margin-top: -12px;
+  margin-top: -16px;
 }
 </style>
