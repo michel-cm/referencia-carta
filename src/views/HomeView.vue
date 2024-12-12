@@ -26,7 +26,7 @@ main {
   flex-direction: column;
   gap: 32px;
   padding: 16px;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 .message {
   line-height: 24px;
