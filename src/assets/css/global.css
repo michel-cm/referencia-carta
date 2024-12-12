@@ -1,0 +1,24 @@
+* {
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  background: #1f1e1e;
+  color: #f2f2f2;
+}
+
+:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px #bf8a49;
+  border-radius: 2px;
+}
+
+.column {
+  padding: 0 16px;
+}
+
+.row {
+  margin: 0 auto;
+  max-width: 1238px;
+  width: 100%;
+}
