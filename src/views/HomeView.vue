@@ -1,39 +1,27 @@
 <script setup>
-import HeartLoader from '@/components/HeartLoader.vue';
-import IconSupport from '@/components/icons/IconSupport.vue';
-import TimerCicle from '@/components/TimerCicle.vue';
+import ShowcaseGalery from '@/components/ShowcaseGalery.vue';
+import TimerTogether from '@/components/TimerTogether.vue';
 </script>
 
 <template>
   <main>
-    <HeartLoader />
-    <TimerCicle targetDate="2024-12-14T15:00:00" />
-    <p class="message">
-      "Amor, estou criando algo especial para nós! 💕 <br />
-      Pensei nisso como uma forma diferente e especial para nos conectar ainda
-      mais. A minha ideia é que seja algo que simbolize a nossa relação de um
-      jeito único. <br />
-      Espero que você goste. <br />
-      Te amo! ❤️"
-    </p>
+    <ShowcaseGalery />
+    <p class="together">Juntos</p>
+    <TimerTogether startDate="2019-02-27" />
   </main>
 </template>
 
 <style scoped>
+.together {
+  font-size: 14px;
+  color: #ffffffbd;
+}
 main {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  gap: 32px;
   padding: 16px;
   min-height: 100dvh;
-}
-.message {
-  line-height: 24px;
-  font-weight: 400;
-  text-align: center;
-  font-size: 14px;
-  margin-top: -16px;
 }
 </style>
