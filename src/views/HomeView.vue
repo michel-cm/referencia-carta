@@ -67,6 +67,7 @@ const handlePopState = event => {
         v-model="value"
         class="PinInputRoot"
         @complete="handleComplete"
+        type="number"
       >
         <PinInputInput
           v-for="(id, index) in 6"
