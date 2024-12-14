@@ -14,11 +14,14 @@ const openModal = () => {
 
 const closeModal = () => {
   modalMessageIsOpen.value = false;
-  window.history.back();
+  window.history.replaceState({}, document.title, window.location.pathname);
 };
 
 onMounted(() => {
   window.addEventListener('popstate', handlePopState);
+  if (window.location.hash === '#modal') {
+    modalMessageIsOpen.value = true;
+  }
 });
 
 onBeforeUnmount(() => {
@@ -83,16 +86,24 @@ const handlePopState = event => {
         </p>
         <p>
           espero que eu consiga expressar um pouco o quanto você é importante
-          para mim, você é tudo o que eu poderia querer, nada nessa na vida me
-          faz tão feliz do que ter você ao meu lado.
+          para mim, você é tudo o que eu poderia querer, nada nesta vida me faz
+          tão feliz do que ter você ao meu lado.
         </p>
         <p>
-          Amar é uma decisão, e eu decidi te amar até o fim dos nossos dias,
-          para a mulher mais linda do mundo!
+          Amar é uma decisão, e eu decidi te amar até o fim, para a mulher mais
+          linda do mundo, estou muito feliz por conseguirmos amadurecer sobre
+          muitas coisas, inclusive sobre nosso relacionamento.
+        </p>
+
+        <p>
+          Que bom que a gente se encontrou ... <br />
+          eu ter achado a pessoa que eu quero irritar para o resto da minha
+          vida, minha princesa!
         </p>
         <p>
-          <b>Eu te amo &#10084; &#10084; &#10084;</b>
+          <b>Para sempre vou te amar &#10084; &#10084; &#10084;</b>
         </p>
+        <p>14/12/2024</p>
       </div>
     </ModalBase>
 
@@ -199,7 +210,7 @@ iframe {
   padding: 24px 16px;
   text-align: center;
   font-size: 14px;
-  max-height: 60vh;
+  max-height: 55vh;
   overflow-y: auto;
   display: flex;
   align-items: center;
