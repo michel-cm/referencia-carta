@@ -13,7 +13,7 @@ const router = createRouter({
     {
       path: '/temp',
       name: 'temp',
-      component: () => import('../views/HomeView.vue'),
+      component: HomeView,
     },
   ],
 });
