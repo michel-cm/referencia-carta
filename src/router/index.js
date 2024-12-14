@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import AwaitView from '../views/AwaitView.vue';
-import HomeView from '../views/HomeView.vue';
+// import HomeView from '../views/HomeView.vue';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -11,8 +11,8 @@ const router = createRouter({
       component: AwaitView,
     },
     {
-      path: '/index',
-      name: 'index',
+      path: '/temp',
+      name: 'temp',
       component: () => import('../views/HomeView.vue'),
     },
   ],
