@@ -1,0 +1,37 @@
+:root {
+  --scrollbar-width-positive: 17px;
+  --scrollbar-width-negative: -17px;
+}
+
+body.locked {
+  overflow: hidden !important;
+}
+@media (min-width: 1024px) {
+  /*
+    Adicionar a classe .locked ao elemento <body> quando for necessário desabilitar o scroll no desktop,
+    como em situações de abertura de pop-ups ou componentes laterais.
+    Evitar o uso da classe .hidden e também evite alterar diretamente a propriedade overflow
+    na tag. Use a classe .locked:
+
+    Para adicionar a classe .locked:
+    document.body.classList.add('locked');
+
+    Para remover a classe .locked:
+    document.body.classList.remove('locked');
+  */
+  body.locked,
+  body[style="overflow: hidden"] {
+    margin-right: var(--scrollbar-width-positive);
+  }
+
+  /*
+    Adicionar .force-fill em elementos que ocupam a tela inteira,
+    aqueles que estendem de canto a canto com background-color ou border,
+    para garantir que eles continuem ocupando tudo mesmo quando o body estiver locked
+  */
+  body.locked .force-fill,
+  body[style="overflow: hidden"] .force-fill {
+    margin-right: var(--scrollbar-width-negative);
+    padding-right: var(--scrollbar-width-positive);
+  }
+}

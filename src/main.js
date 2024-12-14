@@ -1,5 +1,6 @@
 import '@/assets/css/global.css';
 import '@/assets/css/reset.css';
+import '@/assets/css/scrollbar-lock.css';
 import 'swiper/css/bundle';
 
 import { createApp } from 'vue';
