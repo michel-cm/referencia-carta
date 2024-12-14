@@ -2,11 +2,16 @@
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import { Navigation } from 'swiper/modules';
 
-const imageCount = 14;
-
-const images = Array.from({ length: imageCount }, (_, i) => {
-  return `/src/assets/img/nos/${String(i + 1).padStart(2, '0')}.jpg`;
-});
+// Use import.meta.glob com a nova sintaxe
+const images = Object.entries(
+  import.meta.glob('/src/assets/img/nos/*.jpg', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  }),
+)
+  .sort((a, b) => a[0].localeCompare(b[0])) // Ordena os arquivos pelo nome
+  .map(([, url]) => url); // Extraia os URLs das imagens
 </script>
 
 <template>
