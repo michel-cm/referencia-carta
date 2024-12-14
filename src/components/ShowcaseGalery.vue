@@ -58,8 +58,11 @@ const swiperSettings = {
   min-width: 300px;
 
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: center;
+
+  background: #f2f2f2;
+  border-radius: 32px;
 }
 
 .wp-img img {

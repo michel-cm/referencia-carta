@@ -79,7 +79,7 @@ main {
   display: flex;
   align-items: center;
   flex-direction: column;
-  padding: 16px;
+  padding: 32px 16px;
   min-height: 100dvh;
 }
 
@@ -178,13 +178,14 @@ iframe {
 <style>
 .modal-content::-webkit-scrollbar {
   width: 4px;
+  margin: 8px 0;
 }
 .modal-content::-webkit-scrollbar-track {
-  background-color: red;
+  background-color: #969292;
   border-radius: 4px;
 }
 .modal-content::-webkit-scrollbar-thumb {
-  background-color: red;
+  background-color: #fff;
   border-radius: 4px;
 }
 </style>
