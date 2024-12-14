@@ -3,9 +3,33 @@ import HeartLoader from '@/components/HeartLoader.vue';
 import ModalBase from '@/components/ModalBase.vue';
 import ShowcaseGalery from '@/components/ShowcaseGalery.vue';
 import TimerTogether from '@/components/TimerTogether.vue';
-import { ref } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 
 const modalMessageIsOpen = ref(false);
+
+const openModal = () => {
+  modalMessageIsOpen.value = true;
+  window.history.pushState({ modalOpen: true }, '', '#modal');
+};
+
+const closeModal = () => {
+  modalMessageIsOpen.value = false;
+  window.history.back();
+};
+
+onMounted(() => {
+  window.addEventListener('popstate', handlePopState);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('popstate', handlePopState);
+});
+
+const handlePopState = event => {
+  if (!event.state || !event.state.modalOpen) {
+    closeModal();
+  }
+};
 </script>
 
 <template>
@@ -22,7 +46,7 @@ const modalMessageIsOpen = ref(false);
         melhor amiga, minha confidente, minha minha paz e o amor da minha vida,
       </p>
       <p>Clique para abrir sua carta.</p>
-      <button @click="modalMessageIsOpen = true" class="image-container">
+      <button @click="openModal" class="image-container">
         <img
           src="@/assets/img/carta-de-amor.png"
           alt="Carta de amor"
@@ -31,30 +55,43 @@ const modalMessageIsOpen = ref(false);
       </button>
     </div>
 
-    <ModalBase :show="modalMessageIsOpen" @close="modalMessageIsOpen = false">
+    <ModalBase :show="modalMessageIsOpen" @close="closeModal">
       <div class="modal-content">
+        <b>Meu amor Jennifer</b>
         <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam at
-          magnam vitae itaque aut dolorem aspernatur eaque quaerat molestias
-          ratione expedita natus, ipsam delectus vel temporibus repudiandae
-          consectetur quasi sit nihil id corrupti commodi? Quibusdam nostrum
-          optio omnis modi voluptates mollitia quidem iure quod nesciunt eius
-          hic architecto aut dicta, at amet eaque doloremque rem expedita.
-          Quibusdam magnam suscipit consequatur tempore repellendus voluptas,
-          sed quae facilis impedit! Veritatis minus sit et eaque eveniet
-          delectus laborum consectetur maxime ducimus ex vel dolorem, libero
-          corporis possimus excepturi perferendis quidem expedita. Sit debitis
-          perspiciatis, adipisci laudantium aliquam laborum! Reiciendis,
-          exercitationem facilis. Nostrum, corporis dignissimos! Dicta illo
-          perspiciatis tenetur voluptatem sequi tempore quae, totam modi esse et
-          facere est doloremque aut impedit non maxime iste debitis sunt
-          corporis porro! Nam ab ullam qui similique temporibus, ducimus,
-          repellat quia quam cum dolorum optio sed ut dolores, possimus eveniet?
-          Ullam numquam cupiditate maiores recusandae, aliquid laboriosam!
-          facere est doloremque aut impedit non maxime iste debitis sunt
-          corporis porro! Nam ab ullam qui similique temporibus, ducimus,
-          repellat quia quam cum dolorum optio sed ut dolores, possimus eveniet?
-          Ullam numquam cupiditate maiores recusandae, aliquid laboriosam!
+          Gatinha quero que saiba o quanto você significa e é importante para
+          mim, meu maior tesouro, é impressionante como você consegue me fazer
+          sentir uma alegria apenas pela sua presença.
+        </p>
+        <p>
+          Tenho orgulho de estar ao seu lado e de ver o ser incrível que você é,
+          e o quanto ainda irá conquistar, eu te amo por quem você é e por quem
+          você me faz ser.
+        </p>
+        <p>
+          Você me inspira a ser a melhor versão de mim mesmo, não importa o que
+          o futuro nos reserve, sempre estarei aqui para te apoiar, para te
+          fazer sorrir e para te amar.
+        </p>
+        <p>
+          Você é a pessoa com quem eu quero passar todos os meus dias, seja em
+          momentos de alegria ou superando as dificuldades juntos.
+        </p>
+        <p>
+          Obrigado por ser quem você é, por me fazer sentir especial e por me
+          dar o privilégio de compartilhar minha vida com você.
+        </p>
+        <p>
+          espero que eu consiga expressar um pouco o quanto você é importante
+          para mim, você é tudo o que eu poderia querer, nada nessa na vida me
+          faz tão feliz do que ter você ao meu lado.
+        </p>
+        <p>
+          Amar é uma decisão, e eu decidi te amar até o fim dos nossos dias,
+          para a mulher mais linda do mundo!
+        </p>
+        <p>
+          <b>Eu te amo &#10084; &#10084; &#10084;</b>
         </p>
       </div>
     </ModalBase>
@@ -160,14 +197,21 @@ iframe {
   background: #d83129;
   border-radius: 8px;
   padding: 24px 16px;
-
   text-align: center;
   font-size: 14px;
-  height: 100%;
-  max-height: 50%;
-  overflow: auto;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 12px;
 }
 
+.modal-content b {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
 .modal-content p {
   line-height: 22px;
   font-size: 14px;
