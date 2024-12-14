@@ -22,3 +22,9 @@ body {
   max-width: 1238px;
   width: 100%;
 }
+
+.diver {
+  width: 50vw;
+  height: 1px;
+  background: hsl(240 4% 25% / 1);
+}
