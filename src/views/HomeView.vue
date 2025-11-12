@@ -7,12 +7,11 @@ import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { Label, PinInputInput, PinInputRoot } from 'radix-vue';
 
 const value = ref([]);
-const isPinCorrect = ref(false); // Flag para verificar se o PIN está correto
+const isPinCorrect = ref(false);
 
-// Função chamada quando o PIN é completado
 function handleComplete(e) {
-  const pin = e.join(''); // Junta todos os caracteres do PIN inserido
-  const correctPin = '270219'; // PIN correto
+  const pin = e.join('');
+  const correctPin = '270219';
 
   if (pin === correctPin) {
     isPinCorrect.value = true;
@@ -41,7 +40,6 @@ onMounted(() => {
     modalMessageIsOpen.value = true;
   }
 
-  // Verifica se o PIN já foi salvo no localStorage
   if (localStorage.getItem('pin') === '270219') {
     isPinCorrect.value = true;
   }
@@ -82,7 +80,7 @@ const handlePopState = event => {
     <template v-else>
       <!-- Content after PIN is correct -->
       <ShowcaseGalery class="galery" />
-      <h3>Michel e Jennifer</h3>
+      <h3>João e Maria</h3>
       <p class="together">Juntos há</p>
       <TimerTogether class="timer" startDate="2019-02-27" />
       <HeartLoader class="loader-h" size="80" />
@@ -101,6 +99,8 @@ const handlePopState = event => {
             src="@/assets/img/carta-de-amor.png"
             alt="Carta de amor"
             class="swing-image"
+            fetchpriority="low"
+            loading="lazy"
           />
         </button>
       </div>
@@ -109,7 +109,7 @@ const handlePopState = event => {
         <iframe
           width="560"
           height="315"
-          src="https://www.youtube.com/embed/T_TFdK-FjKI?si=D2vN5PLpi4cBaXfO"
+          src="https://www.youtube.com/embed/T_TFdK-FjKI?si=D2vN5PLpi4cBaXfO&"
           title="YouTube video player"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -120,17 +120,8 @@ const handlePopState = event => {
 
       <ModalBase :show="modalMessageIsOpen" @close="closeModal">
         <div class="modal-content">
-          <b>Meu amor Jennifer</b>
-          <p>
-            Gatinha quero que saiba o quanto você significa e é importante para
-            mim, meu maior tesouro, é impressionante como você consegue me fazer
-            sentir uma alegria apenas pela sua presença.
-          </p>
-          <p>
-            Tenho orgulho de estar ao seu lado e de ver o ser incrível que você
-            é, e o quanto ainda irá conquistar, eu te amo por quem você é e por
-            quem você me faz ser.
-          </p>
+          <b>Titulo</b>
+
           <p>
             Você me inspira a ser a melhor versão de mim mesmo, não importa o
             que o futuro nos reserve, sempre estarei aqui para te apoiar, para
@@ -160,6 +151,7 @@ const handlePopState = event => {
             eu ter achado a pessoa que eu quero irritar para o resto da minha
             vida, minha princesa!
           </p>
+
           <p>
             <b>Para sempre vou te amar &#10084; &#10084; &#10084;</b>
           </p>
@@ -247,10 +239,12 @@ h3 {
 }
 
 .video-container {
-  margin: 48px auto;
+  margin: 48px 0;
+  aspect-ratio: 360 / 315;
 }
 
 iframe {
+  aspect-ratio: 360 / 315;
   max-width: 360px;
   border-radius: 8px;
 }

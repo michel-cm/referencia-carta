@@ -34,7 +34,12 @@ const swiperSettings = {
       class="showcase__slide"
     >
       <div class="wp-img">
-        <img :src="image" :alt="`Imagem ${index + 1}`" />
+        <img
+          :src="image"
+          :alt="`Imagem ${index + 1}`"
+          :decoding="index === 0 ? 'sync' : 'async'"
+          :fetchpriority="index === 0 ? 'high' : 'low'"
+        />
       </div>
     </SwiperSlide>
   </Swiper>
